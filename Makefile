@@ -1,8 +1,16 @@
 
-CC ?=	gcc
-CXX ?=	g++
+CC ?=		cc
+CXX ?=		c++
+DESTDIR ?=	stage
+PREFIX ?=	/usr/local
+MKDIR ?=	mkdir
+INSTALL ?=	install -c
+STRIP ?=	strip
+AR ?=		ar
 
-all: multichoose multipermute
+BINS =	multichoose cmultichoose multipermute
+
+all: ${BINS}
 
 #multichoose_recursive: multichoose_recursive.cpp
 #	${CXX} multichoose_recursive.cpp -o multichoose_recursive
@@ -16,6 +24,14 @@ multipermute: multipermute.cpp multipermute.h
 cmultichoose: multichoose.c
 	${CC} multichoose.c -o cmultichoose
 
+install: all
+	${MKDIR} -p ${DESTDIR}${PREFIX}/bin
+	${MKDIR} -p ${DESTDIR}${PREFIX}/include/multichoose
+	${INSTALL} ${BINS} ${DESTDIR}${PREFIX}/bin
+	${INSTALL} *.h ${DESTDIR}${PREFIX}/include/multichoose
+
+install-strip: install
+	${STRIP} ${DESTDIR}${PREFIX}/bin/${BIN}
+
 clean:
-	rm cmultichoose
-	rm multichoose
+	rm -rf ${BINS} ${DESTDIR}
