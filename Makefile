@@ -39,7 +39,7 @@ install: all
 	${INSTALL} *.h ${DESTDIR}${PREFIX}/include/multichoose
 
 install-strip: install
-	${STRIP} ${DESTDIR}${PREFIX}/bin/${BINS}
+	${STRIP} ${DESTDIR}${PREFIX}/bin/*
 
 clean:
 	rm -rf ${BINS} ${DESTDIR}
