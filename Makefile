@@ -36,10 +36,11 @@ install: all
 	${MKDIR} -p ${DESTDIR}${PREFIX}/bin
 	${MKDIR} -p ${DESTDIR}${PREFIX}/include/multichoose
 	${INSTALL} ${BINS} ${DESTDIR}${PREFIX}/bin
+	${INSTALL} *.py ${DESTDIR}${PREFIX}/bin
 	${INSTALL} *.h ${DESTDIR}${PREFIX}/include/multichoose
 
 install-strip: install
-	${STRIP} ${DESTDIR}${PREFIX}/bin/*
+	${STRIP} ${DESTDIR}${PREFIX}/bin/*e
 
 clean:
 	rm -rf ${BINS} ${DESTDIR}
